@@ -1,0 +1,13 @@
+﻿<h2>Login</h2>
+
+@if (ViewBag.Error != null)
+{
+	<p style="color:red">@ViewBag.Error</p>
+}
+<form method="post">
+	<input type="text" name="email" placeholder="Email"/>
+	<br/><br/>
+	<input type="password" name="password" placeholder="Şifre"/>
+	<br/><br/>
+	<button type="submit">Giriş</button>
+</form>

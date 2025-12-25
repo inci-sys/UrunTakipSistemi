@@ -1,0 +1,92 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.status-ok {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-low {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.status-critical {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.progress {
+    background-color: #e2e8f0;
+    boder-radius: 6px;
+    height: 14px;
+    width: 120px;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 6px;
+}
+
+.progress-ok {
+    background-color: #38a169;
+}
+
+.progress-low {
+    background-color: #ecc94b;
+}
+
+.progress-critical {
+    background-color: #e53e3e;
+}
+
+.stock-bar {
+    width: 100px;
+    height: 12px;
+    background-color: #e0e0e0;
+    border-radius: 6px;
+}
+
+.stock-bar-fill {
+    height: 100%;
+    border-radius: 6px;
+}
+
+.bar-ok {
+    background-color: #4caf50;
+}
+
+.bar-low {
+    background-color: #ffc107;
+}
+
+.bar-critical {
+    background-color: #f44336;
+}

@@ -1,0 +1,135 @@
+﻿@model List<UrunTakip.Models.Product>
+
+@{
+	Layout = "_Layout";
+}
+<form method="get" style="margin-bottom:15px;">
+
+	<input type="text"
+	name="search"
+	placeholder="Ürün ara..."
+	value="@Context.Request.Query["search"]" />
+
+	<select name="status">
+		<option value="">Durum (Tümü)</option>
+
+		@if (Context.Request.Query["status"] == "OK")
+		{
+			<option value="OK" selected>OK</option>
+		}
+		else
+		{
+			<option value="OK">OK</option>
+		}
+
+		@if (Context.Request.Query["status"] == "LOW")
+		{
+			<option value="LOW" selected>LOW</option>
+		}
+		else
+		{
+			<option value="LOW">LOW</option>
+		}
+
+		@if (Context.Request.Query["status"] == "CRITICAL")
+		{
+			<option value="CRITICAL" selected>CRITICAL</option>
+		}
+		else
+		{
+			<option value="CRITICAL">CRITICAL</option>
+		}
+	</select>	
+
+	<input type="number"
+	name="minQty"
+	placeholder="Min"
+	value="@Context.Request.Query["minQty"]"
+	style="width:70px;" />
+
+	<input type="number"
+	name="maxQty"
+	placeholder="Max"
+	value="@Context.Request.Query["maxQty"]"
+	style="width:70px;" />
+
+	<button type="submit">🔍 Filtrele</button>
+	<a asp-action="Index">Temizleme</a>
+
+</form>
+
+<br />
+
+<div style="display:flex; gap:15px; margin-bottom:20px">
+	<div class="card" style="padding:15px;">
+		<strong>Toplam Ürün</strong>
+		<div>@ViewBag.TotalCount</div>
+	</div>
+
+	<div class="card" style="padding:15px;">
+		<strong>🟥 Kritik</strong>
+		<div>@ViewBag.CriticalCount</div>
+	</div>
+
+	<div class="card" style="padding:15px;">
+		<strong>🟨 Düşük</strong>
+		<div>@ViewBag.LowCount</div>
+	</div>
+
+	<div class="card" style="padding:15px;">
+		<strong>🟩 İyi</strong>
+		<div>@ViewBag.OkCount</div>
+	</div>
+</div>
+
+<h2>Ürün Listesi</h2>
+<p>
+	<a asp-controller="Product" asp-action="Create">➕ Yeni Ürün ekle</a>
+</p>
+
+<table border="1" cellpadding="10">
+	<tr>
+		<th>Ürün</th>
+		<th>Adet</th>
+		<th>Durum</th>
+		<th>İşlem</th>
+	</tr>
+
+	@foreach (var item in Model)
+	{
+		<tr>
+			<td>@item.Name</td>
+			<td>@item.Quantity</td>
+			<td>
+				@{
+					var percent = Math.Min(item.Quantity * 100 / 50, 100);
+					var barClass = item.Quantity < 10
+						? "bar-critical"
+						: item.Quantity <= 20
+								? "bar-low"
+								: "bar-low";
+				}
+
+				<div class="stock-bar">
+					<div class="stock-bar-fill @barClass" style="width:@percent%"></div>
+				</div>
+				  </td>
+
+				  <td>
+				<a asp-action="Edit" asp-route-id="@item.Id">✏️ Güncelle</a>
+
+					  <form asp-controller="Product"
+					  asp-action="Delete"
+					  method="post"
+					  style="display:inline;">
+					  <input type="hidden" name="id" value="@item.Id" />
+							  <button type="submit"
+								  onclick="return confirm('Silmek istiyor musun?')">
+						❌ Sil
+							  </button>
+
+					  </form>
+				  </td>
+		</tr>
+	}
+</table>
